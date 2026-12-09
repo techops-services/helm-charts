@@ -48,6 +48,16 @@ block:
   deployment:
     enabled: true
 
+tx:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: nginx
+    tag: "1.27-alpine"
+    pullPolicy: IfNotPresent
+  deployment:
+    enabled: true
+
 metricsCollector:
   enabled: true
   replicaCount: 1

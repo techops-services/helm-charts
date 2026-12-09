@@ -1,18 +1,21 @@
 dependencies:
 - name: common
   repository: file://../common
-  version: 0.7.0
+  version: 0.8.0
 - name: common
   repository: file://../common
-  version: 0.7.0
+  version: 0.8.0
 - name: common
   repository: file://../common
-  version: 0.7.0
+  version: 0.8.0
 - name: common
   repository: file://../common
-  version: 0.7.0
+  version: 0.8.0
 - name: common
   repository: file://../common
-  version: 0.7.0
-digest: sha256:73cf01e69f4a5cd80e04b604c72532c5aa494180a5b20deb0b94b4101ccd5ecd
-generated: "2026-09-25T16:46:50.28548326+02:00"
+  version: 0.8.0
+- name: common
+  repository: file://../common
+  version: 0.8.0
+digest: sha256:ca6f8da98f8e90fccef3598f8e21c97e4c3880f77d7ad1465cf0e2a24ff32124
+generated: "2026-12-08T16:56:13.922943-03:00"
