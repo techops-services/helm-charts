@@ -1212,6 +1212,53 @@ entries:
   keeperhub-stack:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-09T19:08:22.124987691Z"
+    dependencies:
+    - alias: app
+      condition: app.enabled
+      name: common
+      repository: file://../common
+      version: 0.8.0
+    - alias: executor
+      condition: executor.enabled
+      name: common
+      repository: file://../common
+      version: 0.8.0
+    - alias: schedule
+      condition: schedule.enabled
+      name: common
+      repository: file://../common
+      version: 0.8.0
+    - alias: block
+      condition: block.enabled
+      name: common
+      repository: file://../common
+      version: 0.8.0
+    - alias: tx
+      condition: tx.enabled
+      name: common
+      repository: file://../common
+      version: 0.8.0
+    - alias: metricsCollector
+      condition: metricsCollector.enabled
+      name: common
+      repository: file://../common
+      version: 0.8.0
+    description: Umbrella chart that deploys the KeeperHub execution pipeline (app,
+      executor, schedule, block and tx dispatchers, metrics collector) as a single
+      atomic Helm release. It wraps the `common` chart once per component via aliased
+      dependencies so that `helm upgrade --install --atomic --wait` rolls the whole
+      stack together and rolls all of it back if any component fails to become ready.
+      This avoids the staggered, per-release rollovers that can orphan in-flight workflow
+      executions during a deploy.
+    digest: dd0ee8a0b32746e0183841c3fbc4fca9adc023a3edab2bda6acf267c2be9d67c
+    name: keeperhub-stack
+    type: application
+    urls:
+    - https://github.com/techops-services/helm-charts/releases/download/keeperhub-stack-0.7.0/keeperhub-stack-0.7.0.tgz
+    version: 0.7.0
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-09-28T09:55:34.768611712Z"
     dependencies:
     - alias: app
@@ -1534,4 +1581,4 @@ entries:
     urls:
     - https://github.com/techops-services/helm-charts/releases/download/valkey-1.0.0/valkey-1.0.0.tgz
     version: 1.0.0
-generated: "2026-10-06T15:27:29.098304874Z"
+generated: "2026-12-09T19:08:22.125146003Z"
