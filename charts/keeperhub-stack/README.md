@@ -22,7 +22,8 @@ fails its readiness check, instead of leaving a half-upgraded stack.
 ## How it works
 
 The chart depends on `common` once per component, aliased (`app`, `executor`,
-`schedule`, `block`, `metricsCollector`). Each alias is an independent instance
+`schedule`, `block`, `tx`, `metricsCollector`). `tx`, the transaction
+dispatcher behind Function Call triggers, defaults to `enabled: false`. Each alias is an independent instance
 of `common`, so the values under each alias key are passed straight through to
 that subchart. Rendered resources are named `<release>-<alias>`
 (`keeperhub-app`, `keeperhub-executor`, ...).

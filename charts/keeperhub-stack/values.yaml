@@ -111,6 +111,28 @@ block:
   env: {}
 
 # ---------------------------------------------------------------------------
+# tx - transaction dispatcher (WSS to EVM nodes), the source of Function Call
+# triggers. Off by default so enabling it is an explicit choice per
+# environment; it needs the tx- image from the scheduler image repo.
+# ---------------------------------------------------------------------------
+tx:
+  enabled: false
+  replicaCount: 1
+  image:
+    repository: keeperhub-scheduler
+    tag: latest
+    pullPolicy: Always
+  deployment:
+    enabled: true
+  service:
+    enabled: false
+    type: ClusterIP
+    port: 80
+    tls:
+      enabled: false
+  env: {}
+
+# ---------------------------------------------------------------------------
 # metricsCollector - periodic metrics collector. Successor to
 # `keeperhub-metrics-collector-common`.
 # ---------------------------------------------------------------------------

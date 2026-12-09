@@ -103,7 +103,7 @@ silent pass.
 
 {{- if .Values.postgresql.bundled -}}
 {{- $want := include "keeperhub-stack.pgHost" . -}}
-{{- range $alias := list "app" "executor" "schedule" "block" "metricsCollector" -}}
+{{- range $alias := list "app" "executor" "schedule" "block" "tx" "metricsCollector" -}}
 {{- range $key := list "DATABASE_URL" "WORKFLOW_POSTGRES_URL" -}}
 {{- include "keeperhub-stack.checkEnv" (dict "ctx" $ "alias" $alias "key" $key "want" $want "what" "database") -}}
 {{- end -}}
@@ -112,7 +112,7 @@ silent pass.
 
 {{- if .Values.queue.bundled -}}
 {{- $endpoint := include "keeperhub-stack.queueEndpoint" . -}}
-{{- range $alias := list "app" "executor" "schedule" "block" -}}
+{{- range $alias := list "app" "executor" "schedule" "block" "tx" -}}
 {{- range $key := list "AWS_ENDPOINT_URL" "SQS_QUEUE_URL" "SQS_DLQ_URL" -}}
 {{- include "keeperhub-stack.checkEnv" (dict "ctx" $ "alias" $alias "key" $key "want" $endpoint "what" "queue") -}}
 {{- end -}}
